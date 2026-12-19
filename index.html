@@ -279,8 +279,10 @@
     }
     .modal-card {
       position: relative;
-      max-width: 480px;
+      max-width: 540px;
       width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
       padding: 32px 26px;
       text-align: center;
     }
@@ -295,8 +297,8 @@
       border-radius: 50%;
     }
     .modal-icon { font-size: 2.2rem; margin-bottom: 8px; }
-    .modal-card h2 { color: var(--gold); margin-bottom: 12px; }
-    .modal-body { color: var(--text); font-size: 0.98rem; white-space: pre-line; }
+    .modal-card h2 { color: var(--gold); margin-bottom: 14px; }
+    .modal-body { color: var(--text); font-size: 0.99rem; text-align: left; white-space: pre-line; }
 
     .toast {
       position: fixed;
@@ -423,6 +425,12 @@
           <h3>Favorite Treat Delivery</h3>
           <p>Redeem whenever you're craving something sweet or just need a random pick-me-up.</p>
           <button class="btn-primary claim-btn" data-name="Favorite Treat Delivery">Claim Coupon</button>
+        </div>
+        <div class="glass-card coupon">
+          <div class="coupon-tag">COUPON 04</div>
+          <h3>Marry Coupon</h3>
+          <p>Redeemable anytime for one lifetime commitment, endless morning coffees, and a promise to keep choosing you every single day.</p>
+          <button class="btn-primary claim-btn" data-name="Marry Coupon">Claim Coupon</button>
         </div>
       </div>
     </section>
@@ -561,107 +569,4 @@
       miss: {
         icon: '🌙',
         title: 'When You Miss Me',
-        body: "Look outside and remember I'm literally just 3 km away doing the exact same thing—missing you.\n\nWe might not get to meet every day, but you're still the first person I want to tell when anything good happens."
-      },
-      gifts: {
-        icon: '🎁',
-        title: "When You Feel Like I Don't Surprise You",
-        body: "I hear you, truly. I know I don't always show it the loudest way, and roses alone aren't the whole picture.\n\nSo I made you something that's yours to keep forever, plus coupons below you can actually claim anytime. No more wondering if I put thought into you."
-      },
-      rough: {
-        icon: '🫂',
-        title: "When You've Had a Long Day",
-        body: "Take one slow breath. You don't have to fix everything tonight.\n\nCall or text me when you're ready—even if you just want to vent or sit quietly for ten minutes."
-      },
-      cantmeet: {
-        icon: '📍',
-        title: "When We Can't Meet",
-        body: "Living 3 km apart and still only seeing each other once or twice a month is honestly unfair.\n\nStill, every single time we do meet, it's worth the wait. Until the next one, I'm right here."
-      },
-      smile: {
-        icon: '✨',
-        title: 'When You Need a Quick Smile',
-        body: "Reminder: You're literally the only person I'd build a whole website for just to see you grin at your phone.\n\nNow smile."
-      },
-      sleep: {
-        icon: '💤',
-        title: "When You Can't Sleep",
-        body: "Put the phone down after this one line: you're safe, you're loved, and tomorrow will be softer.\n\nGoodnight, Sweeto."
-      }
-    };
-
-    const modal = document.getElementById('letterModal');
-    document.querySelectorAll('.tile').forEach(tile => {
-      tile.addEventListener('click', () => {
-        const data = letters[tile.dataset.letter];
-        document.getElementById('modalIcon').textContent = data.icon;
-        document.getElementById('modalTitle').textContent = data.title;
-        document.getElementById('modalBody').textContent = data.body;
-        modal.classList.remove('hidden');
-      });
-    });
-    document.getElementById('closeModal').addEventListener('click', () => modal.classList.add('hidden'));
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
-
-    const toast = document.getElementById('toast');
-    let toastTimer;
-    document.querySelectorAll('.claim-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const rect = btn.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top, 26);
-        btn.textContent = 'Claimed ✓';
-        btn.style.opacity = '0.85';
-        toast.textContent = `"${btn.dataset.name}" claimed! Screenshot & send it to me 💌`;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
-      });
-    });
-
-    const reasons = [
-      "The way you smile before you even finish a sentence.",
-      "How you make a normal day feel worth remembering.",
-      "Because you're only 3 km away and still feel like my favorite destination.",
-      "The way you care about the little things people usually miss.",
-      "How instantly better my mood gets when your name pops up.",
-      "Your laugh—still unbeatable.",
-      "The fact that you keep me honest and push me to do better.",
-      "How patient you are when we have to wait to meet.",
-      "Because you're soft-hearted without losing your spark.",
-      "The little things you say that stay in my head all day.",
-      "How comfortable silence feels with you.",
-      "The way you look at me when you're actually happy.",
-      "Because you remember details I forget I even mentioned.",
-      "How you make every single meeting feel like a highlight.",
-      "Your honesty—even when you're calling me out.",
-      "The way you make ordinary places feel special.",
-      "Because you're genuinely kind, not just nice.",
-      "How excited you get over the things you love.",
-      "The peace I feel just knowing you're in my corner.",
-      "Because I still get nervous in the best way right before seeing you.",
-      "Your sense of humor when you're teasing me.",
-      "The way you care so deeply about the people around you.",
-      "How you turn a bad mood around in two minutes.",
-      "Because you're effortlessly you.",
-      "How worth it every single wait is.",
-      "Simply because you're Sweeto.",
-      "And many more, basically i love everything about you."
-    ];
-
-    const used = new Set();
-    const reasonText = document.getElementById('reasonText');
-    const reasonCount = document.getElementById('reasonCount');
-
-    document.getElementById('reasonBtn').addEventListener('click', e => {
-      if (used.size === reasons.length) used.clear();
-      const available = reasons.map((_, i) => i).filter(i => !used.has(i));
-      const pick = available[Math.floor(Math.random() * available.length)];
-      used.add(pick);
-      reasonText.textContent = `"${reasons[pick]}"`;
-      reasonCount.textContent = `${used.size} of ∞ unlocked`;
-      const rect = e.target.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top, 18);
-    });
-  </script>
-</body>
-</html>
+        body: "Look outside for a second and remember that I'm only 3 km away—probably sitting here replaying something you said, checking my phone, and missing you just as much.\n\nIt's wild
