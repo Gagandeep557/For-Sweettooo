@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1 km Away, Always Yours — For Sweeto</title>
+  <title>3 km Away, Always Yours — For Sweeto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
       --muted: #d6b8c4;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -340,8 +340,8 @@
 
   <main class="container hidden" id="mainContent">
     <header class="hero glass-card">
-      <span class="badge">Made just for you • 1 km away</span>
-      <h1>1 km Away,<br><span>Always Yours</span></h1>
+      <span class="badge">Made just for you • 3 km away</span>
+      <h1>3 km Away,<br><span>Always Yours</span></h1>
       <p class="subtitle">Even when we only get to see each other once or twice a month, you're still the best part of every single day.</p>
     </header>
 
@@ -360,7 +360,7 @@
         </div>
       </div>
       <div class="radar-info">
-        <h2>Distance: <span class="gold">~1.0 km</span></h2>
+        <h2>Distance: <span class="gold">~3.0 km</span></h2>
         <p>Too close to feel far, too complicated to meet every day—so I built you a little corner of the internet instead.</p>
         <div class="live-status"><span class="status-dot"></span> Signal locked: Thinking about you</div>
       </div>
@@ -424,12 +424,6 @@
           <p>Redeem whenever you're craving something sweet or just need a random pick-me-up.</p>
           <button class="btn-primary claim-btn" data-name="Favorite Treat Delivery">Claim Coupon</button>
         </div>
-        <div class="glass-card coupon">
-          <div class="coupon-tag">COUPON 04</div>
-          <h3>One Honest Handwritten Letter</h3>
-          <p>No excuses—a real, folded letter handed to you the next time we meet.</p>
-          <button class="btn-primary claim-btn" data-name="Handwritten Letter">Claim Coupon</button>
-        </div>
       </div>
     </section>
 
@@ -437,7 +431,7 @@
       <h2 class="section-title">Why You're My Favorite</h2>
       <p id="reasonText" class="reason-text">Tap the button below whenever you want a reminder.</p>
       <button class="btn-primary" id="reasonBtn">Give me a reason ❤️</button>
-      <div class="counter" id="reasonCount">0 of 26 unlocked</div>
+      <div class="counter" id="reasonCount">0 of ∞ unlocked</div>
     </section>
 
     <footer>Built with way too much thought, just for Sweeto.</footer>
@@ -567,7 +561,7 @@
       miss: {
         icon: '🌙',
         title: 'When You Miss Me',
-        body: "Look outside and remember I'm literally just 1 km away doing the exact same thing—missing you.\n\nWe might not get to meet every day, but you're still the first person I want to tell when anything good happens."
+        body: "Look outside and remember I'm literally just 3 km away doing the exact same thing—missing you.\n\nWe might not get to meet every day, but you're still the first person I want to tell when anything good happens."
       },
       gifts: {
         icon: '🎁',
@@ -582,7 +576,7 @@
       cantmeet: {
         icon: '📍',
         title: "When We Can't Meet",
-        body: "Living 1 km apart and still only seeing each other once or twice a month is honestly unfair.\n\nStill, every single time we do meet, it's worth the wait. Until the next one, I'm right here."
+        body: "Living 3 km apart and still only seeing each other once or twice a month is honestly unfair.\n\nStill, every single time we do meet, it's worth the wait. Until the next one, I'm right here."
       },
       smile: {
         icon: '✨',
@@ -627,7 +621,7 @@
     const reasons = [
       "The way you smile before you even finish a sentence.",
       "How you make a normal day feel worth remembering.",
-      "Because you're only 1 km away and still feel like my favorite destination.",
+      "Because you're only 3 km away and still feel like my favorite destination.",
       "The way you care about the little things people usually miss.",
       "How instantly better my mood gets when your name pops up.",
       "Your laugh—still unbeatable.",
@@ -650,7 +644,8 @@
       "How you turn a bad mood around in two minutes.",
       "Because you're effortlessly you.",
       "How worth it every single wait is.",
-      "Simply because you're Sweeto."
+      "Simply because you're Sweeto.",
+      "And many more, basically i love everything about you."
     ];
 
     const used = new Set();
@@ -663,7 +658,7 @@
       const pick = available[Math.floor(Math.random() * available.length)];
       used.add(pick);
       reasonText.textContent = `"${reasons[pick]}"`;
-      reasonCount.textContent = `${used.size} of ${reasons.length} unlocked`;
+      reasonCount.textContent = `${used.size} of ∞ unlocked`;
       const rect = e.target.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top, 18);
     });
