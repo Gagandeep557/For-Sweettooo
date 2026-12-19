@@ -4,16 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3 km Away, Always Yours — For Sweeto</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #18060d;
       --rose: #ff5d8f;
       --gold: #f6d38b;
-      --glass: rgba(255, 255, 255, 0.07);
-      --border: rgba(246, 211, 139, 0.25);
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(246, 211, 139, 0.28);
       --text: #fff5f8;
       --muted: #d6b8c4;
     }
@@ -21,7 +18,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: radial-gradient(circle at top, #4a1027 0%, #18060d 55%, #0b0205 100%);
       color: var(--text);
       min-height: 100vh;
@@ -45,7 +42,7 @@
       z-index: 1;
       max-width: 960px;
       margin: 0 auto;
-      padding: 28px 18px 60px;
+      padding: 28px 18px 64px;
       display: flex;
       flex-direction: column;
       gap: 28px;
@@ -54,10 +51,10 @@
     .glass-card {
       background: var(--glass);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
 
     .overlay {
@@ -68,11 +65,11 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle, rgba(74, 16, 39, 0.94), rgba(11, 2, 5, 0.99));
+      background: radial-gradient(circle, rgba(74, 16, 39, 0.96), rgba(11, 2, 5, 0.99));
     }
 
     .lock-card {
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
       padding: 36px 26px;
       text-align: center;
@@ -90,7 +87,7 @@
     }
 
     h1, h2, h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       letter-spacing: 0.2px;
     }
 
@@ -101,7 +98,6 @@
     }
 
     .subtitle { color: var(--muted); font-size: 0.96rem; margin-top: 8px; }
-
     .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
     button {
@@ -127,10 +123,10 @@
       color: var(--text);
       padding: 12px 22px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .hint { margin-top: 14px; font-size: 0.86rem; color: var(--gold); min-height: 20px; }
+    .hint { margin-top: 14px; font-size: 0.88rem; color: var(--gold); min-height: 20px; }
 
     .hero { text-align: center; padding: 46px 24px; }
     .badge {
@@ -162,14 +158,14 @@
       height: 190px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 93, 143, 0.2), rgba(255, 93, 143, 0.03) 70%);
-      border: 1px solid rgba(255, 93, 143, 0.4);
+      border: 1px solid rgba(255, 93, 143, 0.42);
       overflow: hidden;
     }
     .radar-ring {
       position: absolute;
       inset: 16px;
       border-radius: 50%;
-      border: 1px solid rgba(246, 211, 139, 0.25);
+      border: 1px solid rgba(246, 211, 139, 0.26);
       animation: ripple 3s infinite ease-out;
     }
     .delay-1 { animation-delay: 1s; }
@@ -180,4 +176,529 @@
     }
     .radar-sweep {
       position: absolute;
-      inset: 0
+      inset: 0;
+      background: conic-gradient(from 0deg, rgba(255, 93, 143, 0.35), transparent 65deg);
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .dot-me { background: var(--gold); color: var(--gold); top: 34%; left: 32%; }
+    .dot-you { background: var(--rose); color: var(--rose); bottom: 30%; right: 28%; }
+
+    .heartbeat-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      fill: none;
+      stroke: rgba(255, 214, 139, 0.85);
+      stroke-width: 2;
+    }
+    .gold { color: var(--gold); }
+    .live-status {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .section-title { text-align: center; font-size: 1.9rem; margin-bottom: 10px; color: var(--gold); }
+    .section-sub { text-align: center; color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .tile {
+      padding: 24px 18px;
+      text-align: center;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .tile:hover { transform: translateY(-4px); border-color: rgba(255, 93, 143, 0.55); }
+    .tile-icon { font-size: 1.9rem; }
+    .tile small { color: var(--muted); }
+
+    .coupons { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .coupon { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .coupon-tag { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); }
+    .coupon p { color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .coupon button { align-self: flex-start; padding: 9px 18px; font-size: 0.88rem; }
+
+    .reason-box { text-align: center; padding: 34px 24px; }
+    .reason-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      min-height: 68px;
+      max-width: 600px;
+      margin: 14px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .counter { margin-top: 12px; font-size: 0.84rem; color: var(--muted); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding-top: 8px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 2, 5, 0.84);
+    }
+    .modal-card {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px 26px;
+      text-align: center;
+    }
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+    .modal-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .modal-card h2 { color: var(--gold); margin-bottom: 14px; }
+    .modal-body { color: var(--text); font-size: 0.99rem; text-align: left; white-space: pre-line; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(25, 8, 15, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      z-index: 80;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 640px) {
+      .radar-section { grid-template-columns: 1fr; text-align: center; }
+      .live-status { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="overlay" id="lockOverlay">
+    <div class="glass-card lock-card">
+      <div class="pulse-heart">❤️</div>
+      <h1>Wait a second...</h1>
+      <p class="subtitle">Before anything else, I need to make sure this is for the right person.</p>
+      <h2>Are you Sweeto?</h2>
+      <div class="btn-row">
+        <button class="btn-primary" id="yesBtn" type="button">Yes, that's me</button>
+        <button class="btn-ghost" id="noBtn" type="button">No</button>
+      </div>
+      <p class="hint" id="noHint"></p>
+    </div>
+  </div>
+
+  <main class="container hidden" id="mainContent">
+    <header class="hero glass-card">
+      <span class="badge">Made just for you • 3 km away</span>
+      <h1>3 km Away,<br><span>Always Yours</span></h1>
+      <p class="subtitle">Even when we only get to see each other once or twice a month, you're still the best part of every single day.</p>
+    </header>
+
+    <section class="glass-card radar-section">
+      <div class="radar-wrap">
+        <div class="radar">
+          <div class="radar-ring"></div>
+          <div class="radar-ring delay-1"></div>
+          <div class="radar-ring delay-2"></div>
+          <div class="radar-sweep"></div>
+          <div class="dot dot-me" title="Me"></div>
+          <div class="dot dot-you" title="Sweeto"></div>
+          <svg class="heartbeat-line" viewBox="0 0 200 40">
+            <polyline points="0,20 55,20 68,6 80,34 92,10 104,26 116,20 200,20" />
+          </svg>
+        </div>
+      </div>
+      <div class="radar-info">
+        <h2>Distance: <span class="gold">~3.0 km</span></h2>
+        <p>Too close to feel far, too complicated to meet every day—so I built you a little corner of the internet instead.</p>
+        <div class="live-status"><span class="status-dot"></span> Signal locked: Thinking about you</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Open When...</h2>
+      <div class="grid">
+        <button class="glass-card tile" data-letter="miss" type="button">
+          <span class="tile-icon">🌙</span>
+          <strong>You miss me</strong>
+          <small>Tap to open letter</small>
+        </button>
+        <button class="glass-card tile" data-letter="gifts" type="button">
+          <span class="tile-icon">🎁</span>
+          <strong>You feel like I don't surprise you</strong>
+          <small>Tap to open letter</small>
+        </button>
+        <button class="glass-card tile" data-letter="rough" type="button">
+          <span class="tile-icon">🫂</span>
+          <strong>You've had a long day</strong>
+          <small>Tap to open letter</small>
+        </button>
+        <button class="glass-card tile" data-letter="cantmeet" type="button">
+          <span class="tile-icon">📍</span>
+          <strong>We can't meet</strong>
+          <small>Tap to open letter</small>
+        </button>
+        <button class="glass-card tile" data-letter="smile" type="button">
+          <span class="tile-icon">✨</span>
+          <strong>You need a quick smile</strong>
+          <small>Tap to open letter</small>
+        </button>
+        <button class="glass-card tile" data-letter="sleep" type="button">
+          <span class="tile-icon">💤</span>
+          <strong>You can't sleep</strong>
+          <small>Tap to open letter</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Your Surprise Coupons</h2>
+      <p class="section-sub">Tap any coupon to claim it, take a screenshot, and send it to me.</p>
+      <div class="grid coupons">
+        <div class="glass-card coupon">
+          <div class="coupon-tag">COUPON 01</div>
+          <h3>Late-Night Call + No Sleep Limit</h3>
+          <p>Good for one uninterrupted call where you pick the topic, the movie, or just silence together.</p>
+          <button class="btn-primary claim-btn" data-name="Late-Night Call Coupon" type="button">Claim Coupon</button>
+        </div>
+        <div class="glass-card coupon">
+          <div class="coupon-tag">COUPON 02</div>
+          <h3>Full Next-Date Spoil Pass</h3>
+          <p>Your choice of food, dessert, playlist, and surprise stop—no questions asked.</p>
+          <button class="btn-primary claim-btn" data-name="Full Next-Date Spoil Pass" type="button">Claim Coupon</button>
+        </div>
+        <div class="glass-card coupon">
+          <div class="coupon-tag">COUPON 03</div>
+          <h3>Favorite Treat Delivery</h3>
+          <p>Redeem whenever you're craving something sweet or just need a random pick-me-up.</p>
+          <button class="btn-primary claim-btn" data-name="Favorite Treat Delivery" type="button">Claim Coupon</button>
+        </div>
+        <div class="glass-card coupon">
+          <div class="coupon-tag">COUPON 04</div>
+          <h3>Marry Coupon</h3>
+          <p>Redeemable anytime for one lifetime commitment, endless morning coffees, and a promise to keep choosing you every single day.</p>
+          <button class="btn-primary claim-btn" data-name="Marry Coupon" type="button">Claim Coupon</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card reason-box">
+      <h2 class="section-title">Why You're My Favorite</h2>
+      <p id="reasonText" class="reason-text">Tap the button below whenever you want a reminder.</p>
+      <button class="btn-primary" id="reasonBtn" type="button">Give me a reason ❤️</button>
+      <div class="counter" id="reasonCount">0 of ∞ unlocked</div>
+    </section>
+
+    <footer>Built with way too much thought, just for Sweeto.</footer>
+  </main>
+
+  <div class="modal hidden" id="letterModal">
+    <div class="glass-card modal-card">
+      <button class="close-btn" id="closeModal" type="button">✕</button>
+      <div class="modal-icon" id="modalIcon"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalBody" class="modal-body"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Coupon claimed! Take a screenshot and send it to me 💌</div>
+
+  <script>
+    (function () {
+      const lockOverlay = document.getElementById('lockOverlay');
+      const mainContent = document.getElementById('mainContent');
+      const noHint = document.getElementById('noHint');
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      let noClicks = 0;
+
+      function unlockSite() {
+        if (lockOverlay) lockOverlay.classList.add('hidden');
+        if (mainContent) mainContent.classList.remove('hidden');
+        spawnBurst();
+      }
+
+      if (yesBtn) {
+        yesBtn.addEventListener('click', unlockSite);
+      }
+
+      if (noBtn) {
+        noBtn.addEventListener('click', function () {
+          noClicks++;
+          if (noHint) {
+            noHint.textContent = noClicks === 1
+              ? "Nice try, Sweeto. Tap Yes!"
+              : "Okay you're definitely Sweeto. Just tap Yes ❤️";
+          }
+          noBtn.style.transform = 'translate(' + ((Math.random() - 0.5) * 40) + 'px, ' + ((Math.random() - 0.5) * 16) + 'px)';
+        });
+      }
+
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      let width = window.innerWidth || 800;
+      let height = window.innerHeight || 600;
+      const particles = [];
+      const bursts = [];
+
+      function resize() {
+        if (!canvas) return;
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.35);
+        ctx.bezierCurveTo(size * 0.5, -size * 0.2, size, size * 0.35, 0, size);
+        ctx.bezierCurveTo(-size, size * 0.35, -size * 0.5, -size * 0.2, 0, size * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnBurst(cx, cy, count) {
+        if (!ctx) return;
+        const startX = typeof cx === 'number' ? cx : width / 2;
+        const startY = typeof cy === 'number' ? cy : height / 2;
+        const total = typeof count === 'number' ? count : 32;
+        const colors = ['#ff5d8f', '#f6d38b', '#ff99b8', '#fff'];
+        for (let i = 0; i < total; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 2;
+          bursts.push({
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: Math.random() * 9 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1
+          });
+        }
+      }
+
+      if (ctx) {
+        window.addEventListener('resize', resize);
+        resize();
+        for (let i = 0; i < 42; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 10 + 5,
+            speed: Math.random() * 0.6 + 0.25,
+            alpha: Math.random() * 0.45 + 0.15,
+            type: Math.random() > 0.45 ? 'heart' : 'star'
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y -= p.speed;
+            if (p.y < -20) {
+              p.y = height + 20;
+              p.x = Math.random() * width;
+            }
+            if (p.type === 'heart') {
+              drawHeart(p.x, p.y, p.size, '#ff5d8f', p.alpha);
+            } else {
+              ctx.save();
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = '#f6d38b';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * 0.18, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += 0.14;
+            b.alpha -= 0.018;
+            if (b.alpha <= 0) {
+              bursts.splice(i, 1);
+              continue;
+            }
+            drawHeart(b.x, b.y, b.size, b.color, b.alpha);
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+
+      const letters = {
+        miss: {
+          icon: '🌙',
+          title: 'When You Miss Me',
+          body: "Look outside for a second and remember that I'm only 3 km away—probably sitting here replaying something you said, checking my phone, and missing you just as much.\n\nIt's wild how someone can take up so much space in your head without even being in the same room. Whenever the quiet gets a little too loud, know that you're still the first person I want to tell about my day, the first person I look for in a crowd, and the easiest part of my life to love."
+        },
+        gifts: {
+          icon: '🎁',
+          title: "When You Feel Like I Don't Surprise You",
+          body: "I hear you, truly, and I never want you to feel like you have to ask for proof that you're on my mind. Sometimes life gets noisy and I don't express things in the big, dramatic way you deserve, which doesn't change how deeply I care.\n\nSo I built this little space for you—and put coupons right below that you can actually cash in—as a reminder that even on the ordinary weeks when I'm not handing you something wrapped in ribbon, I'm still thinking about how to make you smile."
+        },
+        rough: {
+          icon: '🫂',
+          title: "When You've Had a Long Day",
+          body: "Take one slow, deep breath and let your shoulders drop. You don't have to solve tomorrow's problems, answer every message, or hold everything together all at once tonight.\n\nYou've already done enough for today. Call me, send a voice note, or just text a single word—whether you want to vent about every annoying detail or sit on the line in total silence, I'm right here."
+        },
+        cantmeet: {
+          icon: '📍',
+          title: "When We Can't Meet",
+          body: "Having us 3 km apart and still only managing to see each other once or twice a month is honestly one of the most frustrating rules in my schedule. Every time plans fall through or get pushed back, I feel it too.\n\nStill, the distance doesn't shrink what we have, and every single time we finally get our few hours together, it reminds me why I'm willing to wait for you all over again."
+        },
+        smile: {
+          icon: '✨',
+          title: 'When You Need a Quick Smile',
+          body: "Quick reminder before you scroll away: you're the exact person I'd spend hours tweaking colors, animations, and paragraphs for just to imagine you looking at your screen and trying to hide a grin.\n\nWhatever little annoyance brought you in here can wait five minutes. You look better when you're smiling—so consider this your official nudge."
+        },
+        sleep: {
+          icon: '💤',
+          title: "When You Can't Sleep",
+          body: "Lock the screen after you finish this, turn onto your side, and let your brain stop rehearsing conversations for a few hours. Nothing that needs your attention can be fixed at this hour anyway.\n\nYou're safe, you're deeply cared for, and tomorrow gets a fresh start with you in it. Goodnight, Sweeto."
+        }
+      };
+
+      const modal = document.getElementById('letterModal');
+      const closeModal = document.getElementById('closeModal');
+      document.querySelectorAll('.tile').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          const data = letters[tile.dataset.letter];
+          if (!data || !modal) return;
+          document.getElementById('modalIcon').textContent = data.icon;
+          document.getElementById('modalTitle').textContent = data.title;
+          document.getElementById('modalBody').textContent = data.body;
+          modal.classList.remove('hidden');
+        });
+      });
+      if (closeModal && modal) {
+        closeModal.addEventListener('click', function () { modal.classList.add('hidden'); });
+        modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.add('hidden'); });
+      }
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      document.querySelectorAll('.claim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const rect = btn.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top, 26);
+          btn.textContent = 'Claimed ✓';
+          btn.style.opacity = '0.85';
+          if (toast) {
+            toast.textContent = '"' + btn.dataset.name + '" claimed! Screenshot & send it to me 💌';
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3600);
+          }
+        });
+      });
+
+      const reasons = [
+        "The way you smile before you even finish a sentence.",
+        "How you make a normal day feel worth remembering.",
+        "Because you're only 3 km away and still feel like my favorite destination.",
+        "The way you care about the little things people usually miss.",
+        "How instantly better my mood gets when your name pops up.",
+        "Your laugh—still unbeatable.",
+        "The fact that you keep me honest and push me to do better.",
+        "How patient you are when we have to wait to meet.",
+        "Because you're soft-hearted without losing your spark.",
+        "The little things you say that stay in my head all day.",
+        "How comfortable silence feels with you.",
+        "The way you look at me when you're actually happy.",
+        "Because you remember details I forget I even mentioned.",
+        "How you make every single meeting feel like a highlight.",
+        "Your honesty—even when you're calling me out.",
+        "The way you make ordinary places feel special.",
+        "Because you're genuinely kind, not just nice.",
+        "How excited you get over the things you love.",
+        "The peace I feel just knowing you're in my corner.",
+        "Because I still get nervous in the best way right before seeing you.",
+        "Your sense of humor when you're teasing me.",
+        "The way you care so deeply about the people around you.",
+        "How you turn a bad mood around in two minutes.",
+        "Because you're effortlessly you.",
+        "How worth it every single wait is.",
+        "Simply because you're Sweeto.",
+        "And many more, basically i love everything about you."
+      ];
+
+      const used = new Set();
+      const reasonText = document.getElementById('reasonText');
+      const reasonCount = document.getElementById('reasonCount');
+      const reasonBtn = document.getElementById('reasonBtn');
+
+      if (reasonBtn) {
+        reasonBtn.addEventListener('click', function (e) {
+          if (used.size === reasons.length) used.clear();
+          const available = reasons.map(function (_, i) { return i; }).filter(function (i) { return !used.has(i); });
+          const pick = available[Math.floor(Math.random() * available.length)];
+          used.add(pick);
+          if (reasonText) reasonText.textContent = '"' + reasons[pick] + '"';
+          if (reasonCount) reasonCount.textContent = used.size + ' of ∞ unlocked';
+          const rect = e.target.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top, 18);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
